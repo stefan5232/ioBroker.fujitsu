@@ -98,6 +98,7 @@ The following data points are created for each configured device:
 | `horizontal_direction` | number | Horizontal airflow direction |
 | `human_detection` | boolean | Human detection active |
 | `online` | boolean | Device reachable |
+| `unreachable` | boolean | Device not reachable (inverse of `online`) |
 
 ### Troubleshooting
 
@@ -118,6 +119,10 @@ The following data points are created for each configured device:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.6 (2026-12-29)
+* (S. Bott) Add `unreachable` state (role `indicator.maintenance.unreach`)
+* (S. Bott) Update dependencies
+
 ### 0.2.5 (2026-10-28)
 * (S. Bott) Fix fan speed mapping to the Airstage API values (`iu_fan_spd`: 0/2/5/8/11), so `quiet`, `low`, `medium` and `high` take effect and are read back correctly
 * (S. Bott) Ignore the "no set point" value (65535) reported in fan-only mode, so `target_temperature` no longer becomes 6553.5

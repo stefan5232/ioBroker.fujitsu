@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "fujitsu-airstage",
-    "version": "0.2.5",
+    "version": "0.2.6",
     "news": {
+      "0.2.6": {
+        "en": "(S. Bott) Add \"unreachable\" state, update dependencies",
+        "de": "(S. Bott) Neuer State \"unreachable\", Abhängigkeiten aktualisiert",
+        "ru": "(S. Bott) Добавлено состояние \"unreachable\", обновлены зависимости",
+        "pt": "(S. Bott) Novo estado \"unreachable\", dependências atualizadas",
+        "nl": "(S. Bott) Nieuwe state \"unreachable\", afhankelijkheden bijgewerkt",
+        "fr": "(S. Bott) Nouvel état \"unreachable\", dépendances mises à jour",
+        "it": "(S. Bott) Nuovo stato \"unreachable\", dipendenze aggiornate",
+        "es": "(S. Bott) Nuevo estado \"unreachable\", dependencias actualizadas",
+        "pl": "(S. Bott) Nowy stan \"unreachable\", zaktualizowano zależności",
+        "uk": "(S. Bott) Додано стан \"unreachable\", оновлено залежності",
+        "zh-cn": "(S. Bott) 新增状态“unreachable”，更新依赖项"
+      },
       "0.2.5": {
         "en": "(S. Bott) Fix fan speed mapping to the Airstage API values so quiet/low/medium/high take effect, ignore the 'no set point' value in fan-only mode, add Node.js 26 tests",
         "de": "(S. Bott) Luefterstufen-Zuordnung an die Airstage-API-Werte angepasst, sodass quiet/low/medium/high wirken; 'kein Sollwert'-Wert im Luefter-Modus ignoriert; Node.js-26-Tests ergaenzt",
@@ -80,32 +93,6 @@
         "pl": "(S. Bott) Naprawiono wyniki przeglądu PR: sendCommand, pollInterval, i18n, metadane\n(S. Bott) Zaktualizowano zależności, wymaganie admin podniesione do >=7.8.23",
         "uk": "(S. Bott) Виправлено зауваження PR-рев'ю: sendCommand, pollInterval, i18n, метадані\n(S. Bott) Оновлено залежності, вимогу admin підвищено до >=7.8.23",
         "zh-cn": "(S. Bott) 修复PR审查发现的问题: sendCommand, pollInterval, i18n, 元数据\n(S. Bott) 更新依赖，admin要求提升至>=7.8.23"
-      },
-      "0.1.7": {
-        "en": "(S. Bott) Fix installation from GitHub: commit build output to repository",
-        "de": "(S. Bott) Installation von GitHub repariert: Build-Ausgabe wieder im Repository",
-        "ru": "(S. Bott) Исправлена установка с GitHub: добавлен вывод сборки в репозиторий",
-        "pt": "(S. Bott) Correção da instalação pelo GitHub: saída de build adicionada ao repositório",
-        "nl": "(S. Bott) Installatie vanuit GitHub gerepareerd: build-uitvoer toegevoegd aan repository",
-        "fr": "(S. Bott) Correction de l'installation depuis GitHub: sortie de build ajoutée au dépôt",
-        "it": "(S. Bott) Corretta l'installazione da GitHub: output di build aggiunto al repository",
-        "es": "(S. Bott) Corrección de la instalación desde GitHub: salida de compilación añadida al repositorio",
-        "pl": "(S. Bott) Naprawiono instalację z GitHub: wynik kompilacji dodany do repozytorium",
-        "uk": "(S. Bott) Виправлено встановлення з GitHub: вихід збірки додано до репозиторію",
-        "zh-cn": "(S. Bott) 修复从GitHub安装：将构建输出添加到仓库"
-      },
-      "0.1.6": {
-        "en": "(S. Bott) Fix human_detection_auto_save: set write=true to match role switch\n(S. Bott) Fix repository checker errors (E0036, E5019)",
-        "de": "(S. Bott) human_detection_auto_save: write=true gesetzt passend zur Rolle switch\n(S. Bott) Repository-Checker-Fehler behoben (E0036, E5019)",
-        "ru": "(S. Bott) Исправлено human_detection_auto_save: установлен write=true для роли switch\n(S. Bott) Исправлены ошибки проверки репозитория (E0036, E5019)",
-        "pt": "(S. Bott) Correção de human_detection_auto_save: write=true para o papel switch\n(S. Bott) Correção de erros do verificador de repositório (E0036, E5019)",
-        "nl": "(S. Bott) Reparatie human_detection_auto_save: write=true voor rol switch\n(S. Bott) Repository-checker fouten opgelost (E0036, E5019)",
-        "fr": "(S. Bott) Correction de human_detection_auto_save: write=true pour le rôle switch\n(S. Bott) Correction des erreurs du vérificateur de dépôt (E0036, E5019)",
-        "it": "(S. Bott) Correzione di human_detection_auto_save: write=true per il ruolo switch\n(S. Bott) Corretti gli errori del verificatore del repository (E0036, E5019)",
-        "es": "(S. Bott) Corrección de human_detection_auto_save: write=true para el rol switch\n(S. Bott) Corrección de errores del verificador de repositorio (E0036, E5019)",
-        "pl": "(S. Bott) Naprawa human_detection_auto_save: write=true dla roli switch\n(S. Bott) Naprawiono błędy sprawdzania repozytorium (E0036, E5019)",
-        "uk": "(S. Bott) Виправлено human_detection_auto_save: write=true для ролі switch\n(S. Bott) Виправлено помилки перевірки репозиторію (E0036, E5019)",
-        "zh-cn": "(S. Bott) 修复human_detection_auto_save: 设置write=true匹配开关角色\n(S. Bott) 修复仓库检查器错误 (E0036, E5019)"
       }
     },
     "titleLang": {

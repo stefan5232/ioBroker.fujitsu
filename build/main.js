@@ -283,6 +283,13 @@ class FujitsuAirstage extends utils.Adapter {
         type: "boolean",
         role: "indicator.reachable",
         write: false
+      },
+      {
+        id: "unreachable",
+        name: "Device Unreachable",
+        type: "boolean",
+        role: "indicator.maintenance.unreach",
+        write: false
       }
     ];
     for (const state of states) {
@@ -347,8 +354,11 @@ class FujitsuAirstage extends utils.Adapter {
       );
     }
   }
+  async setOnlineState(device, online) {
+    await this.setState(`${device.deviceId}.online`, online, true);
+    await this.setState(`${device.deviceId}.unreachable`, !online, true);
+  }
   async updateDeviceData(device) {
-    var _a, _b;
     const payload = {
       device_id: device.deviceId,
       device_sub_id: 0,
@@ -387,7 +397,7 @@ class FujitsuAirstage extends utils.Adapter {
       });
       if (response.data && response.data.result === "OK" && response.data.value) {
         const data = response.data.value;
-        await this.setState(`${device.deviceId}.online`, true, true);
+        await this.setOnlineState(device, true);
         if (data.iu_onoff !== void 0) {
           await this.setState(`${device.deviceId}.power`, parseInt(String(data.iu_onoff)) === 1, true);
         }
@@ -506,18 +516,18 @@ class FujitsuAirstage extends utils.Adapter {
         }
       } else {
         this.log.warn(
-          `No data received from device ${device.name} or error code: ${((_a = response.data) == null ? void 0 : _a.error) || ((_b = response.data) == null ? void 0 : _b.result)}`
+          `No data received from device ${device.name} or error code: ${response.data?.error || response.data?.result}`
         );
         this.log.debug(`BaseUrl: ${device.baseUrl}/GetParam -- Payload: ${JSON.stringify(payload)}`);
         this.log.debug(`Response-Data: ${JSON.stringify(response.data)}`);
-        await this.setState(`${device.deviceId}.online`, false, true);
+        await this.setOnlineState(device, false);
       }
     } catch (error) {
       this.log.error(
         `Error updating device ${device.name}: ${error instanceof Error ? error.message : String(error)}`
       );
       this.log.debug(`BaseUrl: ${device.baseUrl}/GetParam -- Payload: ${JSON.stringify(payload)}`);
-      await this.setState(`${device.deviceId}.online`, false, true);
+      await this.setOnlineState(device, false);
     }
   }
   async onStateChange(id, state) {
